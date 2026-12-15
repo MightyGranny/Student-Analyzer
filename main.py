@@ -1,22 +1,34 @@
 
-students = [
-    {
-        "name": "Rahul",
+students = [{"name": "Rahul",
         "marks": {
             "maths": 85,
             "physics": 78,
             "computer_science": 92
         }
-    },
-    {
-        "name": "Aman",
+    },{"name": "Aman",
         "marks": {
             "maths": 65,
             "physics": 72,
-            "computer_science": 80
+            "computer_science": 80}
+    },{"name": "Sneha",
+        "marks": {
+            "maths": 90,
+            "physics": 85,
+            "computer_science": 95
         }
-    }
-]
+    },{"name": "Priya",
+        "marks": {
+            "maths": 75,
+            "physics": 80,
+            "computer_science": 88
+        }
+    },{"name": "Arjun",
+        "marks": {
+            "maths": 55,
+            "physics": 60,
+            "computer_science": 70
+        }
+    }]
 
 
 # Calculate average marks
