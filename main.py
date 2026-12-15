@@ -70,18 +70,23 @@ for student in students:
 
     total_marks = sum(marks.values())
     average_marks = calculate_average(marks)
-
+    
     student_average[student["name"]] = round(average_marks, 2)
-
+    
     report = (
         f"\n{student['name']} | "
         f"Total: {total_marks} | "
         f"Average: {round(average_marks, 2)} | "
         f"Grade: {student_grade(marks)}"
     )
+    
+    class_topper = max(student_average, key=student_average.get)
+    topper_average = student_average[class_topper]
 
     print(report)
-
+    analyze_student(student["name"], marks)
 
 print("\nStudent Average Dictionary:")
 print(student_average)
+
+print(f"\n{class_topper}: {topper_average}" if student_average else "No topper yet.")
