@@ -1,1 +1,0 @@
-# print(f"{min_subject} has the lowest marks: {marks_dict[min_subject]}")
