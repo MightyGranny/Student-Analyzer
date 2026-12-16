@@ -2,7 +2,7 @@
 
 def calculate_average(marks_dict):
     total = sum(marks_dict.values())
-    average = total / len(marks_dict)
+    average = total/len(marks_dict)
     return average
 
 
