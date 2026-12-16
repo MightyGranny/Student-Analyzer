@@ -1,2 +1,1 @@
-
-    topper_average = student_average[class_topper]
+# print(f"{min_subject} has the lowest marks: {marks_dict[min_subject]}")

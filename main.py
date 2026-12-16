@@ -47,9 +47,9 @@ def analyze_student(student_name, marks_dict):
     max_subject = max(marks_dict, key=marks_dict.get)
     min_subject = min(marks_dict, key=marks_dict.get)
 
-    print(f"Average marks for {student_name}: {average}")
-    print(f"{max_subject} has the highest marks: {marks_dict[max_subject]}")
-    print(f"{min_subject} has the lowest marks: {marks_dict[min_subject]}")
+    # print(f"Average marks for {student_name}: {average}")
+    # print(f"{max_subject} has the highest marks: {marks_dict[max_subject]}")
+    # print(f"{min_subject} has the lowest marks: {marks_dict[min_subject]}")
 
 
 # Calculate student grade
@@ -84,7 +84,6 @@ for student in students:
     average_marks = calculate_average(marks)
     
     student_average[student["name"]] = round(average_marks, 2)
-    
     report = (
         f"\n{student['name']} | "
         f"Total: {total_marks} | "
@@ -94,11 +93,15 @@ for student in students:
     
     class_topper = max(student_average, key=student_average.get)
     topper_average = student_average[class_topper]
-
-    print(report)
     analyze_student(student["name"], marks)
+
 
 print("\nStudent Average Dictionary:")
 print(student_average)
 
-print(f"\n{class_topper}: {topper_average}" if student_average else "No topper yet.")
+print(f"\nTopper: {class_topper} with average of {topper_average} Marks!" if student_average else "No topper yet.")
+print("\nThe Ranking of Students is as follows:")
+# Rank students based on average marks
+ranked_students = sorted(student_average, key = student_average.get, reverse=True)
+for rank, name in enumerate(ranked_students, start=1):
+    print(f"{rank}. {name} - {student_average[name]:.2f}")
