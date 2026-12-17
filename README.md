@@ -22,12 +22,15 @@ The project focuses on applying fundamental Python concepts to solve a practical
 ## 🛠️ Technologies Used
 
 - Python 3
+- JSON
 - Dictionaries
 - Lists
 - Functions
 - Loops
 - Conditional Statements
-- Sorting and Data Handling
+- Sorting and Data Handling]
+- Error Handling
+- File Handling
 
 ## 📂 Project Structure
 
@@ -35,6 +38,7 @@ The project focuses on applying fundamental Python concepts to solve a practical
 Student-Analyzer/
 │
 ├── main.py
+├── students.txt
 ├── .gitignore
 └── README.md
 ```
@@ -64,6 +68,8 @@ python main.py
 Through this project, I am practicing:
 
 - Working with nested dictionaries.
+- Learning to work with different files
+- Integrate a database for persistent data storage.
 - Organizing code using functions.
 - Performing calculations using Python.
 - Processing and analyzing student records.
@@ -77,7 +83,6 @@ Through this project, I am practicing:
 - Implement exception handling for invalid inputs.
 - Generate detailed student performance reports.
 - Add a graphical user interface (GUI).
-- Integrate a database for persistent data storage.
 
 ## 👨‍💻 Author
 
