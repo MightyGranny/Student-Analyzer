@@ -8,7 +8,6 @@ except FileNotFoundError:
     students = []
 except json.JSONDecodeError:
     print("Error: Invalid JSON format.")
-    continue_execution = input("Do you want to continue with an empty student list? (yes/no): ").strip().lower()
 
     while True:
         continue_execution = input("Do you want to continue with an empty student list? (yes/no): ").strip().lower()
@@ -84,10 +83,6 @@ try:
             f"Grade: {student_grade(marks)}"
         )
     
-        class_topper = max(student_average, key=student_average.get)
-        topper_average = student_average[class_topper]
-        analyze_student(student["name"], marks)
-
         print(report)
 
 except KeyError as e:
@@ -96,9 +91,11 @@ except KeyError as e:
 except TypeError as e:
     print(f"Error: Invalid data type in student data. {e}")
 
+class_topper = max(student_average, key=student_average.get)
+topper_average = student_average[class_topper]
+analyze_student(student["name"], marks)
 
-print("\nStudent Average Dictionary:")
-print(student_average)
+
 
 print(f"\nTopper: {class_topper} with average of {topper_average} Marks!" if student_average else "No topper yet.")
 print("\nThe Ranking of Students is as follows:")
