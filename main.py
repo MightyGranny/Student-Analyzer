@@ -1,4 +1,15 @@
+""" The line number wise description of the code is as follows:
+7. The data of all students is called from a file named students.json.
+32. A function is created to calculate the average marks of a student.
+42. A function is created to analyze the marks of a student and print the average, highest and lowest marks.
+55. A function is created to calculate the grade of a student based on their average marks.
+75. The final report of each student is printed, including their name, total marks, average marks, and grade.
+105. The topper of the class is determined based on the highest average marks and printed.
+117. The ranking of students based on their average marks is printed in descending order.
+"""
+
 import json
+
 # Read student data from file
 try:
     with open("students.json", "r") as file:
@@ -39,9 +50,9 @@ def analyze_student(student_name, marks_dict):
     max_subject = max(marks_dict, key=marks_dict.get)
     min_subject = min(marks_dict, key=marks_dict.get)
 
-    # print(f"Average marks for {student_name}: {average}")
-    # print(f"{max_subject} has the highest marks: {marks_dict[max_subject]}")
-    # print(f"{min_subject} has the lowest marks: {marks_dict[min_subject]}")
+    print(f"Average marks for {student_name}: {average}")
+    print(f"{max_subject} has the highest marks: {marks_dict[max_subject]}")
+    print(f"{min_subject} has the lowest marks: {marks_dict[min_subject]}")
 
 
 # Calculate student grade
@@ -82,6 +93,7 @@ try:
             f"Average: {round(average_marks, 2)} | "
             f"Grade: {student_grade(marks)}"
         )
+        # analyze_student(student["name"], marks)
     
         print(report)
 
@@ -91,10 +103,12 @@ except KeyError as e:
 except TypeError as e:
     print(f"Error: Invalid data type in student data. {e}")
 
-class_topper = max(student_average, key=student_average.get)
-topper_average = student_average[class_topper]
-analyze_student(student["name"], marks)
-
+# Determine the class topper
+if student_average:
+    class_topper = max(student_average, key=student_average.get)
+    topper_average = student_average[class_topper]
+else:
+    print("No student data is currently available.")
 
 
 print(f"\nTopper: {class_topper} with average of {topper_average} Marks!" if student_average else "No topper yet.")
@@ -102,5 +116,6 @@ print("\nThe Ranking of Students is as follows:")
 
 # Rank students based on average marks
 ranked_students = sorted(student_average, key = student_average.get, reverse=True)
+
 for rank, name in enumerate(ranked_students, start=1):
     print(f"{rank}. {name} - {student_average[name]:.2f}")
