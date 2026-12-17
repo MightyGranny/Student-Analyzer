@@ -1,3 +1,29 @@
+import json
+# Read student data from file
+try:
+    with open("students.json", "r") as file:
+        students = json.load(file)
+except FileNotFoundError:
+    print("Error404: The file 'students.json' was not found.")
+    students = []
+except json.JSONDecodeError:
+    print("Error: Invalid JSON format.")
+    continue_execution = input("Do you want to continue with an empty student list? (yes/no): ").strip().lower()
+
+    while True:
+        continue_execution = input("Do you want to continue with an empty student list? (yes/no): ").strip().lower()
+        if continue_execution == "yes":
+            students = []
+            break
+
+        elif continue_execution == "no":
+            students = []
+            break
+
+        else:
+            print("Invalid input. Please enter yes or no.")
+
+
 # Calculate average marks
 
 def calculate_average(marks_dict):
@@ -42,25 +68,33 @@ student_average = {}
 
 
 # Generate report for each student
+try:
+    for student in students:
 
-for student in students:
+        marks = student["marks"]
 
-    marks = student["marks"]
-
-    total_marks = sum(marks.values())
-    average_marks = calculate_average(marks)
+        total_marks = sum(marks.values())
+        average_marks = calculate_average(marks)
     
-    student_average[student["name"]] = round(average_marks, 2)
-    report = (
-        f"\n{student['name']} | "
-        f"Total: {total_marks} | "
-        f"Average: {round(average_marks, 2)} | "
-        f"Grade: {student_grade(marks)}"
-    )
+        student_average[student["name"]] = round(average_marks, 2)
+        report = (
+            f"{student['name']} | "
+            f"Total: {total_marks} | "
+            f"Average: {round(average_marks, 2)} | "
+            f"Grade: {student_grade(marks)}"
+        )
     
-    class_topper = max(student_average, key=student_average.get)
-    topper_average = student_average[class_topper]
-    analyze_student(student["name"], marks)
+        class_topper = max(student_average, key=student_average.get)
+        topper_average = student_average[class_topper]
+        analyze_student(student["name"], marks)
+
+        print(report)
+
+except KeyError as e:
+    print(f"Error: Missing key {e} in student data.")
+
+except TypeError as e:
+    print(f"Error: Invalid data type in student data. {e}")
 
 
 print("\nStudent Average Dictionary:")
@@ -68,6 +102,7 @@ print(student_average)
 
 print(f"\nTopper: {class_topper} with average of {topper_average} Marks!" if student_average else "No topper yet.")
 print("\nThe Ranking of Students is as follows:")
+
 # Rank students based on average marks
 ranked_students = sorted(student_average, key = student_average.get, reverse=True)
 for rank, name in enumerate(ranked_students, start=1):
