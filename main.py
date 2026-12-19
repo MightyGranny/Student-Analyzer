@@ -34,11 +34,14 @@ except json.JSONDecodeError:
             print("Invalid input. Please enter yes or no.")
 
 
-# Calculate average marks
+# Calculate average marks, with error handling for empty marks dictionary
 
 def calculate_average(marks_dict):
     total = sum(marks_dict.values())
-    average = total/len(marks_dict)
+    if len(marks_dict) == 0:
+        return None
+    else:
+        average = total/len(marks_dict)
     return average
 
 
@@ -93,9 +96,9 @@ try:
             f"Average: {round(average_marks, 2)} | "
             f"Grade: {student_grade(marks)}"
         )
-        # analyze_student(student["name"], marks)
     
         print(report)
+        analyze_student(student["name"], marks)
 
 except KeyError as e:
     print(f"Error: Missing key {e} in student data.")
